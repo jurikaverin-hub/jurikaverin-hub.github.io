@@ -58,6 +58,7 @@ h1{font:800 clamp(38px,5.6vw,62px)/1.02 var(--display);letter-spacing:-.04em;mar
 .demo .plate{fill:#1a262e;stroke:#3a4c57;stroke-width:1.5}
 .demo .probe{fill:#2b3a44;stroke:var(--amber);stroke-width:2}
 .demo .beam{fill:none;stroke:var(--beam);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:400;animation:beam 8s linear infinite}
+.demo .hole{fill:#0b1114;stroke:#7d919c;stroke-width:1.5}
 .demo .dot{fill:var(--amber);animation:late 8s linear infinite}
 .demo .ring{fill:none;stroke:var(--amber);stroke-width:2;animation:late 8s linear infinite}
 .demo .dim{stroke:var(--fg-dim);stroke-width:1.2;stroke-dasharray:4 4;fill:none;animation:late2 8s linear infinite}
@@ -157,17 +158,18 @@ h2{font:800 clamp(28px,3.6vw,40px)/1.1 var(--display);letter-spacing:-.035em;mar
       <p class="price-line">14 days free, then $7.99 a month or $59.99 a year. Android first, Windows to follow.</p>
     </div>
     <figure class="demo">
-      <svg viewBox="0 0 520 290" role="img" aria-label="Worked example: a 60 degree beam in a 20 mm plate reflects off the far wall; a sound path of 61.4 mm lands 9.3 mm deep and 53.2 mm from the probe index">
+      <svg viewBox="0 0 520 290" role="img" aria-label="Worked example: a 60 degree beam in a 20 mm plate reflects off the far wall and stops at a 3 mm side-drilled hole; a sound path of 61.4 mm lands 9.3 mm deep and 53.2 mm from the probe index">
         <text class="tag" x="24" y="30">WORKED EXAMPLE · 20 MM PLATE · 60° PROBE</text>
         <rect class="plate" x="24" y="110" width="472" height="100"/>
         <path class="probe" d="M34 110 L34 86 L62 70 L98 70 L98 110 Z"/>
         <path class="dim" d="M70 96 H336 M336 96 V156"/>
-        <path class="beam" d="M70 110 L243.2 210 L416.4 110"/>
-        <circle class="ring" cx="336" cy="156.4" r="11"/>
-        <circle class="dot" cx="336" cy="156.4" r="5"/>
+        <circle class="hole" cx="336" cy="156.4" r="7.5"/>
+        <path class="beam" d="M70 110 L243.2 210 L329.5 160.2"/>
+        <circle class="ring" cx="336" cy="156.4" r="13"/>
         <text class="lbl" x="203" y="88" text-anchor="middle">53.2 mm</text>
         <text class="lbl" x="328" y="138" text-anchor="end">9.3 mm</text>
         <text class="tag" x="24" y="236">FAR WALL</text>
+        <text class="tag" x="356" y="160">Ø3 MM HOLE</text>
         <text class="tag" x="70" y="62" text-anchor="middle">INDEX</text>
       </svg>
       <dl class="readout">
