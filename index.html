@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <title>nAIbator — small studio, sharp eye</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="nAIbator is an independent studio in Tallinn, Estonia. We make digital products with care: ECHOMETIQ for ultrasonic weld inspection, and the game Green Frontier.">
+<meta name="description" content="nAIbator is an independent software studio in Tallinn, Estonia, and the maker of ECHOMETIQ.">
 <link rel="canonical" href="https://naibator.com/">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="nAIbator">
 <meta property="og:title" content="nAIbator — small studio, sharp eye">
-<meta property="og:description" content="nAIbator is an independent studio in Tallinn, Estonia. We make digital products with care: ECHOMETIQ for ultrasonic weld inspection, and the game Green Frontier.">
+<meta property="og:description" content="nAIbator is an independent software studio in Tallinn, Estonia, and the maker of ECHOMETIQ.">
 <meta property="og:url" content="https://naibator.com/">
 <meta property="og:image" content="https://naibator.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -154,6 +154,9 @@ h1 br{display:none}
 .studio>*{min-width:0}
 h2{font:700 28px/1.15 var(--display);letter-spacing:-.03em;margin:0}
 .studio p{margin:12px 0 0;color:var(--ink-soft);max-width:32em}
+.talk{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;align-self:center}
+.studio .talk .cta{background:var(--petrol);color:#fff}
+.talk span{user-select:all}
 .card{font-size:15.5px;display:grid;gap:8px;align-content:start;margin:0}
 .card div{display:grid;grid-template-columns:8em 1fr;gap:10px;border-top:1px solid var(--line);padding-top:8px}
 .card dt{font:500 11.5px/1.7 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft)}
@@ -174,18 +177,18 @@ h2{font:700 28px/1.15 var(--display);letter-spacing:-.03em;margin:0}
 }
 @media (prefers-reduced-motion:reduce){.box,.slug.ready{transition:none}.slug.hop .body,.slug.hop .shade,.inside{animation:none}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"nAIbator OÜ","alternateName":"nAIbator","url":"https://naibator.com/","logo":"https://naibator.com/assets/touch-icon.png","email":"info@naibator.com","foundingDate":"2025","address":{"@type":"PostalAddress","addressLocality":"Tallinn","addressCountry":"EE"},"identifier":"17359018","sameAs":["https://www.linkedin.com/company/naibator"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"nAIbator OÜ","alternateName":"nAIbator","url":"https://naibator.com/","logo":"https://naibator.com/assets/touch-icon.png","email":"info@naibator.com","foundingDate":"2025","address":{"@type":"PostalAddress","addressLocality":"Tallinn","addressCountry":"EE"},"sameAs":["https://www.linkedin.com/company/naibator"]}</script>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
     <a class="brand" href="#top" aria-label="nAIbator — home"><img src="/assets/logo-n.png" alt=""><span class="ai">AI</span><span class="bator">bator</span></a>
-    <nav class="nav" aria-label="Sections"><a href="#shelf">Products</a><a href="/news">News</a><a href="#studio">Studio</a><a href="#studio">Contact</a></nav>
+    <nav class="nav" aria-label="Sections"><a href="#shelf">Products</a><a href="/news">News</a><a href="/support">Feedback</a></nav>
   </header>
 
   <section class="intro" id="top">
     <h1>Small studio. <br><em>Sharp eye.</em></h1>
-    <p class="lead">nAIbator is an independent studio in Tallinn. We make digital things with care: tools for professionals, and games.</p>
+    <p class="lead">An independent software studio in Tallinn.</p>
   </section>
 
   <section id="shelf" aria-label="Products">
@@ -214,8 +217,7 @@ h2{font:700 28px/1.15 var(--display);letter-spacing:-.03em;margin:0}
           <span class="face front">
             <img class="cover-art" src="/assets/echometiq.jpg" alt="">
             <span class="mark">ECHO<b>METIQ</b></span>
-            <span class="sub">Ultrasonic testing assistant</span>
-            <span class="sticker">Coming soon</span>
+            <span class="sub">Ultrasonic<br>geometry &amp; analysis</span>
           </span>
         </button>
 
@@ -251,44 +253,39 @@ h2{font:700 28px/1.15 var(--display);letter-spacing:-.03em;margin:0}
     <article class="inside" id="inside" aria-live="polite" hidden></article>
   </section>
 
-  <section class="studio" id="studio">
+  <section class="studio" id="feedback">
     <div>
-      <h2>One studio, different products</h2>
-      <p>A tool for weld inspectors and a jungle action game have little in common. What they share is how they are made: by a small team that checks the details before anything ships.</p>
+      <h2>Tell us what you think</h2>
+      <p>A question, a problem or an idea: a person reads every message.</p>
     </div>
-    <dl class="card">
-      <div><dt>Company</dt><dd>nAIbator OÜ</dd></div>
-      <div><dt>Based in</dt><dd>Tallinn, Estonia</dd></div>
-      <div><dt>Registry code</dt><dd>17359018</dd></div>
-      <div><dt>Contact</dt><dd>info@naibator.com</dd></div>
-    </dl>
+    <p class="talk"><a class="cta" href="/support">Write feedback</a><span>info@naibator.com</span></p>
   </section>
 
   <footer class="foot">
     <span>© 2026 nAIbator OÜ</span>
-    <nav aria-label="Legal"><a href="/news">News</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/imprint">Company details</a><a href="https://www.linkedin.com/company/naibator" rel="me noopener" target="_blank">LinkedIn</a></nav>
+    <nav aria-label="Legal"><a href="/news">News</a><a href="/support">Feedback</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/imprint">Company details</a><a href="https://www.linkedin.com/company/naibator" rel="me noopener" target="_blank">LinkedIn</a></nav>
   </footer>
 </div>
 
 <script>
 const PRODUCTS = {
   "echometiq": {
-    kicker: "Tool · Android, Windows",
+    kicker: "Tool · Android",
     title: "See the sound path. Understand the readings.",
     text: [
-      "An assistant for ultrasonic testing of welds. It draws the beam through your joint, your probe and your material, and puts the instrument reading on the drawing as a point.",
-      "Geometric beam-path model. Does not replace an approved inspection procedure."
+      "ECHOMETIQ helps weld inspectors and students see how the ultrasonic beam travels through a joint.",
+      "It models beam geometry. It does not identify defect types and does not replace instrument calibration or an approved inspection procedure."
     ],
     shot: {src: "/assets/echometiq-step3.jpg", w: 520, h: 1060, alt: "ECHOMETIQ analysis screen: a 61.4 mm sound path placed as a point inside a T-joint drawing", cap: "Analysis screen"},
     cta: "Go to the ECHOMETIQ page →", href: "/echometiq",
-    facts: [["For", "UT inspectors"], ["Price", "14 days free, then $7.99 a month or $59.99 a year"], ["Status", "Coming to Google Play"]]
+    facts: [["For", "Weld inspectors and students"], ["Price", "14 days free, then €7.99 a month or €59.99 a year"], ["Status", "On Google Play"]]
   },
   "green-frontier": {
     kicker: "Game · Windows",
     title: "A crashed pilot, a jungle and a fortress that should not be there.",
     text: [
       "A 2D pixel-art action game about Rada, a young pilot who has to fight her way back out.",
-      "The game is in development. Its page will open when there is a trailer to show."
+      "In development."
     ],
     shot: {src: "/assets/green-frontier-wide.jpg", alt: "Green Frontier opening scene: Rada drifting in a raft toward the shore", cap: "Opening scene"},
     facts: [["Genre", "2D action"], ["Status", "In development"]]
@@ -297,7 +294,7 @@ const PRODUCTS = {
     kicker: "App · Android",
     title: "Our first product: every subscription and bill in one place.",
     text: [
-      "SubPilot tracked subscriptions, household bills and one-time payments, with reminders and spending insights. It is no longer available on Google Play.",
+      "No longer on Google Play.",
       "Its privacy policy stays online for people who still have the app installed."
     ],
     shot: {src: "/assets/subpilot-home.jpg", w: 440, h: 782, alt: "SubPilot home screen with upcoming payments", cap: "Home screen"},

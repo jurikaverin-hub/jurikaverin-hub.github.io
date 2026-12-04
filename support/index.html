@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Support — nAIbator</title>
-<meta name="description" content="Help with ECHOMETIQ and other nAIbator products: one address, answered by a person.">
+<title>Support and feedback — nAIbator</title>
+<meta name="description" content="Questions, problems and ideas about ECHOMETIQ and other nAIbator products. A person reads every message.">
 <link rel="canonical" href="https://naibator.com/support">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="nAIbator">
-<meta property="og:title" content="Support — nAIbator">
-<meta property="og:description" content="Help with ECHOMETIQ and other nAIbator products: one address, answered by a person.">
+<meta property="og:title" content="Support and feedback — nAIbator">
+<meta property="og:description" content="Questions, problems and ideas about ECHOMETIQ and other nAIbator products. A person reads every message.">
 <meta property="og:url" content="https://naibator.com/support">
 <meta property="og:image" content="https://naibator.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,11 +19,11 @@
 <style>
 :root{--ground:#f1f6f5;--surface:#fff;--ink:#1f3340;--ink-soft:#52666f;--petrol:#286872;--line:#cfdcda;
   --display:"Onest","Segoe UI",system-ui,sans-serif;--body:"Golos Text","Segoe UI",system-ui,sans-serif;color-scheme:light}
-*{box-sizing:border-box}
+*{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.6 var(--body)}
 .wrap{max-width:720px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 a{color:var(--petrol)}
-:focus-visible{outline:3px solid #4fc5ce;outline-offset:3px;border-radius:6px}
+:focus-visible{outline:3px solid var(--petrol);outline-offset:3px;border-radius:6px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px}
 .brand{display:flex;align-items:baseline;text-decoration:none;color:var(--ink);font-family:var(--display);line-height:1}
 .brand img{height:28px;width:auto;display:block;margin-right:-2px}
@@ -37,8 +37,17 @@ p{margin:10px 0 0}
 ul{margin:10px 0 0;padding-left:1.2em}
 li{margin-top:6px}
 .mail{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
-.mail .label{font-size:15px;margin:0}
-.mail .addr{font:700 clamp(22px,5vw,30px)/1.2 var(--display);letter-spacing:-.02em;color:var(--ink);user-select:all;margin:4px 0 0;overflow-wrap:anywhere}
+.mail label{display:block;font-weight:600;font-size:15px}
+.mail label+label,.two+label{margin-top:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+select,textarea{display:block;width:100%;margin-top:6px;font:400 16px/1.5 var(--body);color:var(--ink);background:#fff;border:1px solid #7f969c;border-radius:10px;padding:10px 12px}
+textarea{resize:vertical}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.act button{font:600 16px/1.2 var(--body);border-radius:10px;padding:13px 18px;cursor:pointer}
+.go{background:var(--petrol);color:#fff;border:1px solid var(--petrol)}
+.copy{background:#fff;color:var(--ink);border:1px solid #7f969c}
+.mail .hintline{font-size:15px;margin-top:12px}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
 .foot{margin-top:56px;border-top:1px solid var(--line);padding-block:20px 34px;font-size:14.5px;color:var(--ink-soft)}
 h3{font:700 18px/1.3 var(--display);letter-spacing:-.01em;margin:22px 0 0}
 .meta{font-size:15px}
@@ -57,33 +66,56 @@ h3{font:700 18px/1.3 var(--display);letter-spacing:-.01em;margin:22px 0 0}
     <nav aria-label="Pages"><a href="/echometiq">ECHOMETIQ</a><a href="/echometiq/privacy">Privacy</a></nav>
   </header>
 
-  <h1>Support</h1>
-  <p>Questions about ECHOMETIQ or another nAIbator product go to one address. A person reads every message.</p>
+  <h1>Support and feedback</h1>
+  <p>A question, a problem or an idea: a person reads every message.</p>
 
-  <div class="mail">
-    <p class="label">Write to</p>
-    <p class="addr">info@naibator.com</p>
-  </div>
-
-  <h2>What helps us answer quickly</h2>
-  <ul>
-    <li>The app version.</li>
-    <li>Your device and Android or Windows version.</li>
-    <li>What you entered and what you expected to see. A screenshot or an exported report is the fastest way to show it.</li>
-  </ul>
+  <form class="mail" id="fb" hidden>
+    <div class="two">
+      <label>Product
+        <select id="product"><option>ECHOMETIQ</option><option>Green Frontier</option><option>Website or other</option></select>
+      </label>
+      <label>Topic
+        <select id="topic"><option>Question</option><option>A result looks wrong</option><option>Something does not work</option><option>Idea</option></select>
+      </label>
+    </div>
+    <label>Message
+      <textarea id="msg" rows="6" maxlength="1200" required placeholder="What would you like to ask?"></textarea>
+    </label>
+    <p class="hintline" id="tip" hidden>Add the joint, the probe, the material and the reading. A screenshot or an exported report helps most: attach it in your mail app.</p>
+    <div class="act"><button class="go" type="submit">Open in my mail app</button><button class="copy" type="button" id="copy">Copy message</button></div>
+    <p class="hintline" id="state" role="status">Your mail app opens a draft for you to send.</p>
+    <textarea id="out" rows="6" readonly hidden aria-label="Message to copy"></textarea>
+  </form>
+  <p>You can also write to <a class="addr" href="mailto:info@naibator.com">info@naibator.com</a>.</p>
 
   <h2>Subscription and payments</h2>
   <p>The trial and the subscription are managed in Google Play: open Google Play, tap your profile picture, then Payments and subscriptions. You can cancel there at any time. Refunds are handled by Google Play under its refund rules; if that does not solve it, write to us.</p>
 
-  <h2>A calculation looks wrong</h2>
-  <p>Tell us. Send the joint, the probe, the material and the reading, and say which result you expected and why. Reports like this are checked first.</p>
-
-  
-
   <footer class="foot">
     <span>© 2026 nAIbator OÜ · Tallinn, Estonia</span>
-    <nav aria-label="Help and legal"><a href="/news">News</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/imprint">Company details</a><a href="https://www.linkedin.com/company/naibator" rel="me noopener" target="_blank">LinkedIn</a></nav>
+    <nav aria-label="Help and legal"><a href="/news">News</a><a href="/support">Feedback</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/imprint">Company details</a><a href="https://www.linkedin.com/company/naibator" rel="me noopener" target="_blank">LinkedIn</a></nav>
   </footer>
 </div>
+<script>
+const $ = id => document.getElementById(id);
+const q = new URLSearchParams(location.search);
+if (q.get("topic") === "wrong") $("topic").value = "A result looks wrong";
+const hint = () => { $("tip").hidden = !($("product").value === "ECHOMETIQ" && /wrong|work/.test($("topic").value));
+  $("msg").placeholder = $("topic").value === "Question" ? "What would you like to ask?" : $("topic").value === "Idea" ? "What would you improve?" : "What did you do, what did you expect and what happened?"; };
+$("topic").onchange = $("product").onchange = hint; hint();
+const subject = () => $("product").value + ": " + $("topic").value;
+$("fb").addEventListener("submit", e => {
+  e.preventDefault();
+  location.href = "mailto:info@naibator.com?subject=" + encodeURIComponent(subject()) + "&body=" + encodeURIComponent($("msg").value.replace(/\r?\n/g, "\r\n"));
+  $("state").textContent = "If no mail app opened, use Copy message and send it to info@naibator.com.";
+});
+$("copy").onclick = async () => {
+  if (!$("fb").reportValidity()) return;
+  const text = "To: info@naibator.com\nSubject: " + subject() + "\n\n" + $("msg").value;
+  try { await navigator.clipboard.writeText(text); $("state").textContent = "Copied. Paste it into an email to info@naibator.com."; }
+  catch { $("out").value = text; $("out").hidden = false; $("out").focus(); $("out").select(); $("state").textContent = "Copying is blocked here. Copy the selected text below and send it to info@naibator.com."; }
+};
+$("fb").hidden = false;
+</script>
 </body>
 </html>
