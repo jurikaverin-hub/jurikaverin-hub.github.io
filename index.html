@@ -31,7 +31,6 @@
   --plank:#2a4250;
   --night:#0d1418;       /* ECHOMETIQ box */
   --amber:#f08a24;
-  --moss:#12382c;        /* SubPilot box */
   --display:"Onest","Segoe UI",system-ui,sans-serif;
   --body:"Golos Text","Segoe UI",system-ui,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
@@ -100,12 +99,6 @@ h1 br{display:none}
 .b-game .front::before{content:"";position:absolute;inset:0 0 auto;height:34%;background:linear-gradient(#170d12e6,#170d1200);z-index:1}
 .b-game .mark{position:relative;z-index:2;padding:9% 8% 0;font:700 calc(var(--w)*.118)/1.02 var(--pixel);letter-spacing:.02em;color:#fff3dc;text-transform:uppercase;text-shadow:0 2px 0 #170d12}
 
-.b-sub{--c-side:#0c271f;--c-lid:#1a4a3a;--c-spine:#8fe3b8}
-.b-sub .front{background:radial-gradient(120% 80% at 80% 10%,#1f5d48,var(--moss) 60%);color:#eafff4}
-.b-sub .glyph{width:44%;margin:16% 0 0 8%;display:block}
-.b-sub .mark{padding:8% 8% 0;font:800 calc(var(--w)*.14)/1 var(--display);letter-spacing:-.03em}
-.b-sub .sub{padding:4% 8% 0;font-size:calc(var(--w)*.062);line-height:1.3;color:#9cc8b4}
-.b-sub .sticker{background:#d7e2de;color:#31423d}
 
 .plank{height:14px;margin-top:-3px;border-radius:3px;background:linear-gradient(var(--plank),#1c2e38);box-shadow:0 18px 24px -14px rgba(31,51,64,.55);position:relative}
 .plank::after{content:"";position:absolute;left:6%;right:6%;top:100%;height:9px;background:linear-gradient(rgba(31,51,64,.14),transparent)}
@@ -133,7 +126,6 @@ h1 br{display:none}
   display:grid;gap:30px;align-items:center;animation:reveal .35s cubic-bezier(.2,.8,.2,1)}
 .inside[data-p="echometiq"]{--p-bg:#0d1418;--p-fg:#eef3f4;--p-soft:#a3b4ba;--p-line:#22303a;--p-accent:#f08a24;--p-on:#1b1104;--p-kick:#3fd9d2;grid-template-columns:minmax(0,210px) 1fr}
 .inside[data-p="green-frontier"]{--p-bg:#231813;--p-fg:#fff3dc;--p-soft:#d6bfa2;--p-line:#4a3528;--p-accent:#ffd9a0;--p-on:#231813;--p-kick:#ffd9a0;grid-template-columns:1.15fr 1fr}
-.inside[data-p="subpilot"]{--p-bg:#12382c;--p-fg:#eafff4;--p-soft:#9cc8b4;--p-line:#245646;--p-accent:#8fe3b8;--p-on:#0c271f;--p-kick:#8fe3b8;grid-template-columns:minmax(0,170px) 1fr}
 @keyframes reveal{from{opacity:0;transform:translateY(10px)}}
 .inside>*{min-width:0}
 .shot{margin:0}
@@ -171,7 +163,6 @@ h2{font:700 28px/1.15 var(--display);letter-spacing:-.03em;margin:0}
   .studio,.inside[data-p]{grid-template-columns:1fr}
   .inside{padding:20px;gap:20px}
   .inside[data-p="echometiq"] .shot{max-width:190px}
-  .inside[data-p="subpilot"] .shot{max-width:170px}
   h1 br{display:inline}
   .studio{padding-block:44px 22px;gap:26px}
 }
@@ -232,19 +223,6 @@ h2{font:700 28px/1.15 var(--display);letter-spacing:-.03em;margin:0}
             <span class="sticker">In development</span>
           </span>
         </button>
-
-        <button class="box b-sub" type="button" data-open="subpilot" aria-expanded="false" aria-controls="inside" aria-label="SubPilot — open the box">
-          <span class="face back"></span>
-          <span class="face left"><span class="spine">SUBPILOT</span></span>
-          <span class="face right"><span class="spine">SUBPILOT</span></span>
-          <span class="face lid"></span>
-          <span class="face front">
-            <svg class="glyph" viewBox="0 0 64 64" fill="none" stroke="#8fe3b8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M50 26a19 19 0 1 0 1 12"/><path d="M52 12v14H38"/><path d="M32 22v20M26 27h9a4 4 0 0 1 0 8h-6a4 4 0 0 0 0 8h9" stroke-width="3"/></svg>
-            <span class="mark">SubPilot</span>
-            <span class="sub">Subscriptions and bills</span>
-            <span class="sticker">Archived</span>
-          </span>
-        </button>
       </div>
       <div class="plank" aria-hidden="true"></div>
     </div>
@@ -263,7 +241,7 @@ h2{font:700 28px/1.15 var(--display);letter-spacing:-.03em;margin:0}
 
   <footer class="foot">
     <span>© 2026 nAIbator OÜ</span>
-    <nav aria-label="Legal"><a href="/news">News</a><a href="/support">Feedback</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/imprint">Company details</a><a href="https://www.linkedin.com/company/naibator" rel="me noopener" target="_blank">LinkedIn</a></nav>
+    <nav aria-label="Legal"><a href="/news">News</a><a href="/support">Feedback</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/imprint">Company details</a><a href="/subpilot/privacy">SubPilot privacy</a><a href="https://www.linkedin.com/company/naibator" rel="me noopener" target="_blank">LinkedIn</a></nav>
   </footer>
 </div>
 
@@ -289,17 +267,6 @@ const PRODUCTS = {
     ],
     shot: {src: "/assets/green-frontier-wide.jpg", alt: "Green Frontier opening scene: Rada drifting in a raft toward the shore", cap: "Opening scene"},
     facts: [["Genre", "2D action"], ["Status", "In development"]]
-  },
-  "subpilot": {
-    kicker: "App · Android",
-    title: "Our first product: every subscription and bill in one place.",
-    text: [
-      "No longer on Google Play.",
-      "Its privacy policy stays online for people who still have the app installed."
-    ],
-    shot: {src: "/assets/subpilot-home.jpg", w: 440, h: 782, alt: "SubPilot home screen with upcoming payments", cap: "Home screen"},
-    cta: "SubPilot privacy policy →", href: "/subpilot/privacy",
-    facts: [["Platform", "Android"], ["Status", "Archived"]]
   }
 };
 
@@ -348,7 +315,7 @@ addEventListener("pointermove", e => {
   const k = Math.min(1, Math.hypot(dx, dy) / 260) * 13 / (Math.hypot(dx, dy) || 1);
   iris.setAttribute("transform", "translate(" + (dx * k).toFixed(1) + "," + (dy * k).toFixed(1) + ")");
 });
-function start(){ sit(perch, false); setTimeout(() => slug.classList.add("ready"), 600); }
+function start(){ if (inside.hidden) open("echometiq"); sit(perch, false); setTimeout(() => slug.classList.add("ready"), 600); }
 if (document.readyState === "complete") start(); else addEventListener("load", start);
 start();
 </script>

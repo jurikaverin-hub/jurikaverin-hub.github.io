@@ -13,7 +13,7 @@
 <meta property="og:title" content="ECHOMETIQ — Ultrasonic geometry &amp; analysis">
 <meta property="og:description" content="ECHOMETIQ helps weld inspectors and students see how the ultrasonic beam travels through a joint. Android, 8 languages.">
 <meta property="og:url" content="https://naibator.com/echometiq">
-<meta property="og:image" content="https://naibator.com/assets/echometiq-poster.jpg">
+<meta property="og:image" content="https://naibator.com/assets/echometiq-poster-v2.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;550;700;800&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <style>
@@ -57,6 +57,7 @@ h1{font:800 clamp(38px,5.6vw,62px)/1.02 var(--display);letter-spacing:-.04em;mar
 .demo svg{display:block;width:100%;height:auto}
 .demo .plate{fill:#1a262e;stroke:#3a4c57;stroke-width:1.5}
 .demo .probe{fill:#2b3a44;stroke:var(--amber);stroke-width:2}
+.demo .ghost{fill:none;stroke:var(--beam);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.22}
 .demo .beam{fill:none;stroke:var(--beam);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:400;animation:beam 8s linear infinite}
 .demo .hole{fill:#0b1114;stroke:#7d919c;stroke-width:1.5}
 .demo .dot{fill:var(--amber);animation:late 8s linear infinite}
@@ -165,6 +166,7 @@ h2{font:800 clamp(28px,3.6vw,40px)/1.1 var(--display);letter-spacing:-.035em;mar
         <path class="probe" d="M34 110 L34 86 L62 70 L98 70 L98 110 Z"/>
         <path class="dim" d="M70 96 H336 M336 96 V156"/>
         <circle class="hole" cx="336" cy="156.4" r="7.5"/>
+        <path class="ghost" d="M70 110 L243.2 210 L329.5 160.2"/>
         <path class="beam" d="M70 110 L243.2 210 L329.5 160.2"/>
         <circle class="ring" cx="336" cy="156.4" r="13"/>
         <text class="lbl" x="203" y="88" text-anchor="middle">53.2 mm</text>
@@ -185,7 +187,7 @@ h2{font:800 clamp(28px,3.6vw,40px)/1.1 var(--display);letter-spacing:-.035em;mar
     <span class="mono">Film</span>
     <h2>ECHOMETIQ in 30 seconds</h2>
     <div class="video">
-      <video controls playsinline preload="none" poster="/assets/echometiq-poster.jpg" aria-label="ECHOMETIQ in 30 seconds"><source src="/assets/echometiq-film-launch-v2.mp4" type="video/mp4"><track kind="captions" src="/assets/echometiq-film-launch-v2.vtt" srclang="en" label="English"></video>
+      <video controls playsinline preload="none" poster="/assets/echometiq-poster-v2.jpg" aria-label="ECHOMETIQ in 30 seconds"><source src="/assets/echometiq-film-launch-v2.mp4" type="video/mp4"><track kind="captions" src="/assets/echometiq-film-launch-v2.vtt" srclang="en" label="English"></video>
     </div>
     <p class="credit">Music: “<a href="https://www.scottbuckley.com.au/library/a-new-year/" rel="noopener" target="_blank">A New Year</a>” by Scott Buckley, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license" target="_blank">CC BY 4.0</a> (excerpt, edited). Some scenes and the narration are AI-generated; the beam paths and app screens come from ECHOMETIQ itself.</p>
   </section>
@@ -196,7 +198,7 @@ h2{font:800 clamp(28px,3.6vw,40px)/1.1 var(--display);letter-spacing:-.035em;mar
       <div>
         <span class="mono">01 · Beam path</span>
         <h2>Your weld. Your probe. Your material.</h2>
-        <p>Every reflection and the beam spread, drawn to scale. The beam angle is recalculated for the sound velocity of your material.</p>
+        <p>The modelled beam path to the sound path you enter, with wall reflections and beam spread, drawn to scale. The beam angle is recalculated for the sound velocity of your material.</p>
       </div>
     </article>
     <article class="step">
