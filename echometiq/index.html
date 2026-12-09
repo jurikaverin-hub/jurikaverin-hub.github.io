@@ -263,6 +263,21 @@ h2{font:800 clamp(28px,3.6vw,40px)/1.1 var(--display);letter-spacing:-.035em;mar
     <nav aria-label="Help and legal"><a href="/news">News</a><a href="/support">Feedback</a><a href="/echometiq/terms">Terms</a><a href="/echometiq/privacy">Privacy</a><a href="/">nAIbator</a><a href="https://www.linkedin.com/company/naibator" rel="me noopener" target="_blank">LinkedIn</a></nav>
   </footer>
 </div>
+<script>
+/* Carry the visitor's utm tags into the Google Play link (install referrer) and count Play clicks by source. */
+(() => {
+  const q = new URLSearchParams(location.search);
+  const tags = ["utm_source", "utm_medium", "utm_campaign", "utm_content"].filter((k) => q.get(k));
+  const src = q.get("utm_source") || "direct";
+  const ref = tags.length ? tags.map((k) => k + "=" + q.get(k)).join("&") : "utm_source=naibator_site&utm_medium=site";
+  document.querySelectorAll('a[href^="https://play.google.com/store/apps/details?id=com.naibator.echometiq"]').forEach((a) => {
+    a.href = "https://play.google.com/store/apps/details?id=com.naibator.echometiq&referrer=" + encodeURIComponent(ref);
+    a.addEventListener("click", () => {
+      if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "play-click-" + src.replace(/[^a-z0-9_-]/gi, "").slice(0, 40), title: "Google Play click", event: true });
+    });
+  });
+})();
+</script>
 <script data-goatcounter="https://naibator.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
