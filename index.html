@@ -95,9 +95,10 @@ h1 br{display:none}
 .b-echo .sticker{background:var(--amber);color:#1c1204}
 
 .b-game{--c-side:#3a2a22;--c-lid:#5a3f2e;--c-spine:#ffd9a0}
+.b-game .spine{font-size:calc(var(--w)*.066);letter-spacing:.02em}
 .b-game .cover-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .b-game .front::before{content:"";position:absolute;inset:0 0 auto;height:34%;background:linear-gradient(#170d12e6,#170d1200);z-index:1}
-.b-game .mark{position:relative;z-index:2;padding:9% 8% 0;font:700 calc(var(--w)*.118)/1.02 var(--pixel);letter-spacing:.02em;color:#fff3dc;text-transform:uppercase;text-shadow:0 2px 0 #170d12}
+.b-game .mark{position:relative;z-index:2;padding:9% 8% 0;font:700 calc(var(--w)*.09)/1.1 var(--pixel);letter-spacing:0;color:#fff3dc;text-transform:uppercase;text-shadow:0 2px 0 #170d12}
 
 
 .plank{height:14px;margin-top:-3px;border-radius:3px;background:linear-gradient(var(--plank),#1c2e38);box-shadow:0 18px 24px -14px rgba(31,51,64,.55);position:relative}
@@ -125,7 +126,7 @@ h1 br{display:none}
   margin-top:22px;background:var(--p-bg);color:var(--p-fg);border:1px solid var(--p-line);border-radius:14px;padding:26px;
   display:grid;gap:30px;align-items:center;animation:reveal .35s cubic-bezier(.2,.8,.2,1)}
 .inside[data-p="echometiq"]{--p-bg:#0d1418;--p-fg:#eef3f4;--p-soft:#a3b4ba;--p-line:#22303a;--p-accent:#f08a24;--p-on:#1b1104;--p-kick:#3fd9d2;grid-template-columns:minmax(0,210px) 1fr}
-.inside[data-p="green-frontier"]{--p-bg:#231813;--p-fg:#fff3dc;--p-soft:#d6bfa2;--p-line:#4a3528;--p-accent:#ffd9a0;--p-on:#231813;--p-kick:#ffd9a0;grid-template-columns:1.15fr 1fr}
+.inside[data-p="storm"]{--p-bg:#231813;--p-fg:#fff3dc;--p-soft:#d6bfa2;--p-line:#4a3528;--p-accent:#ffd9a0;--p-on:#231813;--p-kick:#ffd9a0;grid-template-columns:1.15fr 1fr}
 @keyframes reveal{from{opacity:0;transform:translateY(10px)}}
 .inside>*{min-width:0}
 .shot{margin:0}
@@ -220,14 +221,14 @@ h2{font:700 28px/1.15 var(--display);letter-spacing:-.03em;margin:0}
           </span>
         </button>
 
-        <button class="box b-game" type="button" data-open="green-frontier" aria-expanded="false" aria-controls="inside" aria-label="Green Frontier — open the box">
+        <button class="box b-game" type="button" data-open="storm" aria-expanded="false" aria-controls="inside" aria-label="Storm Over the North Shore — open the box">
           <span class="face back"></span>
-          <span class="face left"><span class="spine">GREEN FRONTIER</span></span>
-          <span class="face right"><span class="spine">GREEN FRONTIER</span></span>
+          <span class="face left"><span class="spine">STORM OVER THE NORTH SHORE</span></span>
+          <span class="face right"><span class="spine">STORM OVER THE NORTH SHORE</span></span>
           <span class="face lid"></span>
           <span class="face front">
-            <img class="cover-art" src="/assets/green-frontier-cover.jpg" alt="">
-            <span class="mark">Green<br>Frontier</span>
+            <img class="cover-art" src="/assets/storm-cover.jpg" alt="">
+            <span class="mark">Storm over<br>the North Shore</span>
             <span class="sticker">In development</span>
           </span>
         </button>
@@ -276,14 +277,14 @@ const PRODUCTS = {
     cta: "Go to the ECHOMETIQ page →", href: "/echometiq",
     facts: [["For", "Weld inspectors and students"], ["Price", "Free trial, then €7.99 a month or €59.99 a year"], ["Status", "Microsoft Store and Google Play"]]
   },
-  "green-frontier": {
+  "storm": {
     kicker: "Game · Windows",
     title: "A crashed pilot, a jungle and a fortress that should not be there.",
     text: [
       "A 2D pixel-art action game about Rada, a young pilot who has to fight her way back out.",
       "In development."
     ],
-    shot: {src: "/assets/green-frontier-wide.jpg", alt: "Green Frontier opening scene: Rada drifting in a raft toward the shore", cap: "Opening scene"},
+    shot: {src: "/assets/storm-wide.jpg", alt: "Storm Over the North Shore opening scene: Rada drifting in a raft toward the shore", cap: "Opening scene"},
     facts: [["Genre", "2D action"], ["Status", "In development"]]
   }
 };
