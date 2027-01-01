@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MOTORMETIQ — Fault codes, explained</title>
+<meta name="description" content="MOTORMETIQ reads your car's fault codes through a Bluetooth OBD adapter and explains them in plain language. Android, 8 languages, no subscription.">
+<link rel="canonical" href="https://naibator.com/motormetiq">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nAIbator">
+<meta property="og:title" content="MOTORMETIQ — Fault codes, explained">
+<meta property="og:description" content="MOTORMETIQ reads your car's fault codes through a Bluetooth OBD adapter and explains them in plain language. Android, 8 languages, no subscription.">
+<meta property="og:url" content="https://naibator.com/motormetiq">
+<meta property="og:image" content="https://naibator.com/assets/motormetiq-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+/* Layout: the app's own dark screen. Amber is the app's accent, green is its "no faults" mark.
+   One column, phone screens as evidence. */
+:root{
+  --bg:#101214; --panel:#171a1d; --line:#2a2f35;
+  --fg:#eef0f2; --fg-soft:#aab2ba; --fg-dim:#818a93;
+  --amber:#f2a33a; --beam:#63cf95;
+  --display:"Onest","Segoe UI",system-ui,sans-serif;
+  --body:"Golos Text","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.55 var(--body)}
+img,video{max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a{color:var(--beam)}
+:focus-visible{outline:3px solid var(--beam);outline-offset:3px;border-radius:6px}
+.mono{font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--beam)}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:20px}
+.mark{font:800 24px/1 var(--display);letter-spacing:-.02em;color:var(--fg);text-decoration:none}
+.mark b{color:var(--amber)}
+.by{font-size:14px;color:var(--fg-dim);text-decoration:none;white-space:nowrap}
+.by:hover{color:var(--fg)}
+
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center;padding-block:36px 56px}
+.hero>*{min-width:0}
+h1{font:800 clamp(38px,5.6vw,62px)/1.02 var(--display);letter-spacing:-.04em;margin:14px 0 0;text-wrap:balance}
+.lead{color:var(--fg-soft);font-size:19px;margin:20px 0 0;max-width:30em}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;flex-direction:column;gap:2px;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600;line-height:1.2}
+.btn small{font:500 11px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.btn.primary{background:var(--amber);color:#201405}
+.btn.ghost{border:1px solid var(--line);color:var(--fg)}
+.price-line{margin:16px 0 0;color:var(--fg-soft);font-size:15.5px}
+.hero .shot{width:min(100%,330px)}
+.urg{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0;padding:0;list-style:none}
+.urg li{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:14.5px;color:var(--fg)}
+.urg li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.film{padding-block:8px 24px}
+.film .video{margin-top:22px}
+.film .credit{margin:12px 0 0;color:var(--fg-dim);font-size:13px;line-height:1.5}
+.check{padding-block:56px 0;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start}
+.check>*{min-width:0}
+.check p{color:var(--fg-soft);margin:14px 0 0;max-width:32em}
+.sum-lines{margin:18px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font:500 14px/1.9 var(--mono);color:var(--fg);overflow-x:auto;white-space:nowrap}
+.sum-lines b{color:var(--amber);font-weight:500}
+.trust{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.check.solo{grid-template-columns:1fr}.check.solo .trust{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+.trust li{border-top:1px solid var(--line);padding:16px 0}
+.trust strong{display:block;font:700 17px/1.3 var(--display)}
+.trust span{display:block;color:var(--fg-soft);font-size:15.5px;margin-top:4px}
+.notify{margin-top:22px;display:flex;gap:14px 18px;align-items:center;flex-wrap:wrap}
+.notify span{color:var(--fg-soft);font-size:15px}
+.video{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/9}
+.video video{display:block;width:100%;height:100%}
+
+h2{font:800 clamp(28px,3.6vw,40px)/1.1 var(--display);letter-spacing:-.035em;margin:10px 0 0;text-wrap:balance}
+.steps{padding-block:40px;display:grid;gap:56px}
+.step{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+.step>*{min-width:0}
+.step:nth-child(even) .shot{order:2}
+.shot{justify-self:center;width:min(100%,300px);border-radius:28px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.shot img{display:block;width:100%;height:auto}
+.step p{color:var(--fg-soft);margin:14px 0 0;max-width:30em}
+
+.plans{padding-block:56px}
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.plan{border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--panel)}
+.plan.best{border-color:var(--amber)}
+.plan .name{font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--fg-dim)}
+.plan .sum{font:800 44px/1 var(--display);letter-spacing:-.04em;margin-top:12px;font-variant-numeric:tabular-nums}
+.plan .sum span{font:400 17px/1 var(--body);color:var(--fg-soft);letter-spacing:0}
+.plan p{margin:10px 0 0;color:var(--fg-soft);font-size:15.5px}
+.fine{color:var(--fg-dim);font-size:14.5px;margin:18px 0 0;max-width:46em}
+
+.follow{padding-block:8px 40px}
+.follow ul{list-style:none;margin:16px 0 0;padding:0;border-bottom:1px solid var(--line)}
+.follow a{display:grid;grid-template-columns:9em 1fr auto;gap:12px;align-items:baseline;padding:14px 2px;border-top:1px solid var(--line);color:var(--fg);text-decoration:none}
+.follow .where{font:700 17px/1.3 var(--display)}
+.follow .what{color:var(--fg-soft)}
+.follow .go{color:var(--beam)}
+.follow a:hover .where{color:var(--beam)}
+@media (max-width:520px){.follow a{grid-template-columns:7.2em 1fr auto;gap:8px}}
+.facts{padding-block:8px 56px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.fact{padding:22px 18px 0 0}
+.fact dt{font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--fg-dim)}
+.fact dd{margin:8px 0 0;font-size:16px}
+
+.limit{border:1px solid var(--line);border-left:4px solid var(--beam);border-radius:10px;padding:20px 22px;background:var(--panel);max-width:46em}
+.limit strong{display:block;font:700 18px/1.3 var(--display);margin-bottom:6px}
+.limit p{margin:0;color:var(--fg-soft)}
+
+.foot{margin-top:64px;border-top:1px solid var(--line);padding-block:22px 36px;display:flex;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;font-size:14.5px;color:var(--fg-dim)}
+.foot nav{display:flex;gap:18px;flex-wrap:wrap}
+.foot a{color:var(--fg-soft)}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;gap:28px;padding-block:18px 40px}
+  .step{grid-template-columns:1fr;gap:22px}
+  .step:nth-child(even) .shot{order:0}
+  .shot{width:min(100%,260px);justify-self:start}
+  .plan-grid{grid-template-columns:1fr}
+  .check{grid-template-columns:1fr;gap:28px;padding-block:40px 0}
+  .check.solo .trust{grid-template-columns:1fr}
+  .readout div{padding:10px 10px}
+  .readout dd{font-size:18px}
+  .sum-lines{font-size:12px;padding:14px 12px}
+  .facts{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="#top" aria-label="MOTORMETIQ">MOTOR<b>METIQ</b></a>
+    <a class="by" href="/">by nAIbator →</a>
+  </header>
+
+  <section class="hero" id="top">
+    <div>
+      <span class="mono">Car scanner for Android</span>
+      <h1>Fault codes,<br>explained.</h1>
+      <p class="lead">MOTORMETIQ reads your car through a Bluetooth OBD adapter and explains fault codes in plain language: what a code usually means, which system may be involved and how urgent it is.</p>
+      <ul class="urg" aria-label="Urgency levels"><li style="--c:#63cf95">Not urgent</li><li style="--c:#f2a33a">Service soon</li><li style="--c:#ff7a70">Do not drive</li></ul>
+      <div class="cta-row">
+        <!-- On release day replace the span with: <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.naibator.motormetiq" rel="noopener" target="_blank"><small>Android</small>Get it on Google Play</a> and switch the video to motormetiq-film-launch.mp4 and the captions to motormetiq-film-launch.vtt -->
+        <span class="btn primary" aria-disabled="true"><small>Android</small>Coming to Google Play</span>
+        <a class="btn ghost" href="#film"><small>34 seconds</small>Watch the film</a>
+      </div>
+      <p class="price-line">Free to diagnose. One-time Full version. No subscription, no ads, no account.</p>
+    </div>
+    <div class="shot"><img src="/assets/motormetiq-hero.jpg" width="520" height="1060" alt="Check result of the demo car: four faults, two active now, and the modules that were read"></div>
+  </section>
+
+  <section class="film" id="film">
+    <span class="mono">Film</span>
+    <h2>MOTORMETIQ in half a minute</h2>
+    <div class="video">
+      <video controls playsinline preload="none" poster="/assets/motormetiq-poster.jpg" aria-label="MOTORMETIQ film"><source src="/assets/motormetiq-film-soon.mp4" type="video/mp4"><track kind="captions" src="/assets/motormetiq-film-soon.vtt" srclang="en" label="English"></video>
+    </div>
+    <p class="credit">Music: “<a href="https://www.scottbuckley.com.au/library/a-new-year/" rel="noopener" target="_blank">A New Year</a>” by Scott Buckley, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license" target="_blank">CC BY 4.0</a> (excerpt, edited). Footage shows MOTORMETIQ in demo mode.</p>
+  </section>
+
+  <section class="steps" aria-label="What it does">
+    <article class="step">
+      <div class="shot"><img src="/assets/motormetiq-step1.jpg" width="520" height="1060" loading="lazy" alt="Fault card P0522, active now, marked Do not drive: what it means, what is suspected, likely causes"></div>
+      <div>
+        <span class="mono">01 · Explained</span>
+        <h2>Plain language, not just a code</h2>
+        <p>See what a code usually means, which system may be involved, the common causes and how urgent it is. Each fault shows whether it is active now, confirmed, pending or stored.</p>
+      </div>
+    </article>
+    <article class="step">
+      <div class="shot"><img src="/assets/motormetiq-step2.jpg" width="520" height="1060" loading="lazy" alt="Before you buy: the car's counters show no sign of a recent erase, four fault codes in memory, emission self-tests finished"></div>
+      <div>
+        <span class="mono">02 · Before you buy</span>
+        <h2>A check for a used car</h2>
+        <p>Fault codes are sometimes erased before a sale. Where the car provides the data, MOTORMETIQ shows signs that the codes were cleared recently, whether the self-tests have finished and how far the car was driven with the warning lamp on. It is a hint, not a verdict: it does not replace an inspection by a mechanic. Part of the Full version.</p>
+      </div>
+    </article>
+    <article class="step">
+      <div class="shot"><img src="/assets/motormetiq-step3.jpg" width="520" height="1060" loading="lazy" alt="Freeze frame: engine speed, speed, coolant and load at the moment the fault was stored, and the list of the car's self-tests"></div>
+      <div>
+        <span class="mono">03 · Readings</span>
+        <h2>What the engine recorded</h2>
+        <p>When the car provides it, freeze frame shows the engine readings at the moment a fault was recorded, next to the car’s own self-tests. Freeze frame and live readings with small graphs are free. The Full version adds large instruments and, for 488 models, further readings from the open OBDb database; availability varies by model and year.</p>
+      </div>
+    </article>
+    <article class="step">
+      <div class="shot"><img src="/assets/motormetiq-step4.jpg" width="520" height="1060" loading="lazy" alt="Report: four faults, a conclusion listing what needs attention now and what was there before"></div>
+      <div>
+        <span class="mono">04 · Report</span>
+        <h2>A report with a conclusion</h2>
+        <p>When faults are found, the report opens with what needs attention now and where to start. Save a PDF or share the report as text. Part of the Full version.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="check solo" aria-label="Why trust it">
+    <ul class="trust">
+      <li><strong>Your checks stay with you</strong><span>Nothing read from your car is sent to us: it stays on your phone, and we run no server. You decide what to share or search for online. The internet is used only by the Google Play purchase component.</span></li>
+      <li><strong>What fault codes can tell you</strong><span>Explanations describe common causes. They are not a diagnosis of your car; a mechanic can confirm the fault.</span></li>
+      <li><strong>A person answers</strong><span>If something does not connect or looks wrong, tell us. <a href="/support?about=motormetiq">Send feedback</a>.</span></li>
+    </ul>
+  </section>
+
+  <section class="plans" id="plans">
+    <span class="mono">Price</span>
+    <h2>Free to diagnose. One purchase for the rest.</h2>
+    <div class="plan-grid">
+      <div class="plan">
+        <div class="name">Free</div>
+        <p>Read and clear fault codes, plain-language explanations with urgency, checks of the control units the car makes available, freeze frame, live readings with graphs, part search and a demo car.</p>
+      </div>
+      <div class="plan best">
+        <div class="name">Full version · one-time purchase</div>
+        <p>The report with a conclusion and PDF, access to the history of checks, the used car check, readings for your model, full-screen instruments, export of recorded readings and the results of the car’s self-tests.</p>
+      </div>
+    </div>
+    <p class="fine">No subscription, no ads, no account. Google Play shows the price for your country before you confirm.</p>
+  </section>
+
+  <dl class="facts">
+    <div class="fact"><dt>Runs on</dt><dd>Android 8 and newer. Windows version coming</dd></div>
+    <div class="fact"><dt>Adapters</dt><dd>ELM327-compatible, Bluetooth and Bluetooth LE</dd></div>
+    <div class="fact"><dt>Cars</dt><dd>Vehicles with an OBD-II socket. Available modules and readings vary by vehicle and adapter</dd></div>
+    <div class="fact"><dt>Languages</dt><dd>English, German, French, Spanish, Italian, Norwegian, Polish, Russian</dd></div>
+  </dl>
+
+  <div class="limit">
+    <strong>What MOTORMETIQ is not</strong>
+    <p>MOTORMETIQ reads what the car reports and explains it. It does not repair the car and does not replace a mechanic. It is an independent product, not affiliated with or endorsed by any car manufacturer.</p>
+  </div>
+
+  <footer class="foot">
+    <span>© 2027 nAIbator OÜ · Tallinn, Estonia</span>
+    <nav aria-label="Help and legal"><a href="/support?about=motormetiq">Feedback</a><a href="/motormetiq/privacy">Privacy</a><a href="/motormetiq/terms">Terms</a><a href="/motormetiq/safety">Safety</a><a href="/motormetiq/licences">Licences</a><a href="/imprint">Company details</a><a href="/">nAIbator</a><a href="https://www.linkedin.com/company/naibator" rel="me noopener" target="_blank">LinkedIn</a><a href="https://www.youtube.com/@naibator-studio" rel="me noopener" target="_blank">YouTube</a></nav>
+  </footer>
+</div>
+<script>
+/* Carry the visitor's utm tags into the store link (Play install referrer) and count store clicks by source. */
+(() => {
+  const q = new URLSearchParams(location.search);
+  const tags = ["utm_source", "utm_medium", "utm_campaign", "utm_content"].filter((k) => q.get(k));
+  const src = q.get("utm_source") || "direct";
+  const ref = tags.length ? tags.map((k) => k + "=" + q.get(k)).join("&") : "utm_source=naibator_site&utm_medium=site";
+  document.querySelectorAll('a[href^="https://play.google.com/store/apps/details?id=com.naibator.motormetiq"]').forEach((a) => {
+    a.href = "https://play.google.com/store/apps/details?id=com.naibator.motormetiq&referrer=" + encodeURIComponent(ref);
+    a.addEventListener("click", () => {
+      if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "play-click-motormetiq-" + src.replace(/[^a-z0-9_-]/gi, "").slice(0, 40), title: "Google Play click (MOTORMETIQ)", event: true });
+    });
+  });
+})();
+</script>
+<script data-goatcounter="https://naibator.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
