@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <title>nAIbator — small studio, sharp eye</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="nAIbator is an independent software studio in Tallinn, Estonia, and the maker of ECHOMETIQ.">
+<meta name="description" content="nAIbator is an independent software studio in Tallinn, Estonia, and the maker of ECHOMETIQ and MOTORMETIQ.">
 <link rel="canonical" href="https://naibator.com/">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="nAIbator">
 <meta property="og:title" content="nAIbator — small studio, sharp eye">
-<meta property="og:description" content="nAIbator is an independent software studio in Tallinn, Estonia, and the maker of ECHOMETIQ.">
+<meta property="og:description" content="nAIbator is an independent software studio in Tallinn, Estonia, and the maker of ECHOMETIQ and MOTORMETIQ.">
 <meta property="og:url" content="https://naibator.com/">
 <meta property="og:image" content="https://naibator.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -62,7 +62,7 @@ h1 em{font-style:normal;color:var(--petrol)}
 h1 br{display:none}
 
 /* the shelf */
-.scene{--w:clamp(88px,min(23vw,23vh),210px);--h:calc(var(--w)*1.3);--d:calc(var(--w)*.3);
+.scene{--w:clamp(76px,min(21vw,23vh),210px);--h:calc(var(--w)*1.3);--d:calc(var(--w)*.3);
   position:relative;margin-top:0;padding-top:calc(var(--w)*.72);perspective:1400px;perspective-origin:50% 30%}
 .row{display:flex;justify-content:center;align-items:flex-end;gap:calc(var(--w)*.34);padding-inline:calc(var(--w)*.1)}
 .box{appearance:none;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;
@@ -93,6 +93,14 @@ h1 br{display:none}
 .b-echo .mark b{color:var(--amber)}
 .b-echo .sub{position:relative;padding:5% 8% 0;font-size:calc(var(--w)*.062);line-height:1.3;color:#a9bcc1}
 .b-echo .sticker{background:var(--amber);color:#1c1204}
+
+.b-motor{--c-side:#1a1d20;--c-lid:#262a2e;--c-spine:#f2a33a}
+.b-motor .front{background:#101214;color:#fff}
+.b-motor .cover-art{position:absolute;left:0;right:0;bottom:0;height:56%;width:100%;object-fit:cover}
+.b-motor .mark{position:relative;padding:11% 8% 0;font:800 calc(var(--w)*.118)/1 var(--display);letter-spacing:-.02em}
+.b-motor .mark b{color:#f2a33a}
+.b-motor .sub{position:relative;padding:5% 8% 0;font-size:calc(var(--w)*.062);line-height:1.3;color:#aab0b6}
+.b-motor .sticker{background:#f2a33a;color:#1c1204}
 
 .b-game{--c-side:#3a2a22;--c-lid:#5a3f2e;--c-spine:#ffd9a0}
 .b-game .spine{font-size:calc(var(--w)*.066);letter-spacing:.02em}
@@ -126,6 +134,7 @@ h1 br{display:none}
   margin-top:22px;background:var(--p-bg);color:var(--p-fg);border:1px solid var(--p-line);border-radius:14px;padding:26px;
   display:grid;gap:30px;align-items:center;animation:reveal .35s cubic-bezier(.2,.8,.2,1)}
 .inside[data-p="echometiq"]{--p-bg:#0d1418;--p-fg:#eef3f4;--p-soft:#a3b4ba;--p-line:#22303a;--p-accent:#f08a24;--p-on:#1b1104;--p-kick:#3fd9d2;grid-template-columns:minmax(0,210px) 1fr}
+.inside[data-p="motormetiq"]{--p-bg:#101214;--p-fg:#eef0f2;--p-soft:#a6acb2;--p-line:#262a2e;--p-accent:#f2a33a;--p-on:#1c1204;--p-kick:#f2a33a;grid-template-columns:minmax(0,210px) 1fr}
 .inside[data-p="storm"]{--p-bg:#231813;--p-fg:#fff3dc;--p-soft:#d6bfa2;--p-line:#4a3528;--p-accent:#ffd9a0;--p-on:#231813;--p-kick:#ffd9a0;grid-template-columns:1.15fr 1fr}
 @keyframes reveal{from{opacity:0;transform:translateY(10px)}}
 .inside>*{min-width:0}
@@ -171,7 +180,7 @@ h2{font:700 28px/1.15 var(--display);letter-spacing:-.03em;margin:0}
   .intro{padding-block:10px 0}
   .studio,.inside[data-p]{grid-template-columns:1fr}
   .inside{padding:20px;gap:20px}
-  .inside[data-p="echometiq"] .shot{max-width:190px}
+  .inside[data-p="echometiq"] .shot,.inside[data-p="motormetiq"] .shot{max-width:190px}
   h1 br{display:inline}
   .studio{padding-block:44px 22px;gap:26px}
 }
@@ -218,6 +227,19 @@ h2{font:700 28px/1.15 var(--display);letter-spacing:-.03em;margin:0}
             <img class="cover-art" src="/assets/echometiq.jpg" alt="">
             <span class="mark">ECHO<b>METIQ</b></span>
             <span class="sub">Ultrasonic<br>geometry &amp; analysis</span>
+          </span>
+        </button>
+
+        <button class="box b-motor" type="button" data-open="motormetiq" aria-expanded="false" aria-controls="inside" aria-label="MOTORMETIQ — open the box">
+          <span class="face back"></span>
+          <span class="face left"><span class="spine">MOTORMETIQ</span></span>
+          <span class="face right"><span class="spine">MOTORMETIQ</span></span>
+          <span class="face lid"></span>
+          <span class="face front">
+            <img class="cover-art" src="/assets/motormetiq-cover.jpg" alt="">
+            <span class="mark">MOTOR<b>METIQ</b></span>
+            <span class="sub">Car fault codes,<br>explained</span>
+            <span class="sticker">Coming soon</span>
           </span>
         </button>
 
@@ -276,6 +298,17 @@ const PRODUCTS = {
     shot: {src: "/assets/echometiq-step3.jpg", w: 520, h: 1060, alt: "ECHOMETIQ analysis screen: a 61.4 mm sound path placed as a point inside a T-joint drawing", cap: "Analysis screen"},
     cta: "Go to the ECHOMETIQ page →", href: "/echometiq",
     facts: [["For", "Weld inspectors and students"], ["Price", "Free trial, then €7.99 a month or €59.99 a year"], ["Status", "Microsoft Store and Google Play"]]
+  },
+  "motormetiq": {
+    kicker: "App · Android",
+    title: "Fault codes, explained.",
+    text: [
+      "MOTORMETIQ reads a car's fault codes through a Bluetooth OBD adapter and explains them in plain language: what the code usually means and how urgent it is.",
+      "Explanations describe common causes. A mechanic can confirm the fault."
+    ],
+    shot: {src: "/assets/motormetiq-step1.jpg", w: 520, h: 1060, alt: "MOTORMETIQ fault screen: code P0522 explained, marked Do not drive", cap: "Fault screen, demo car"},
+    cta: "Go to the MOTORMETIQ page →", href: "/motormetiq",
+    facts: [["For", "Drivers and used-car buyers"], ["Price", "Free to diagnose, one-time Full version"], ["Status", "Coming to Google Play"]]
   },
   "storm": {
     kicker: "Game · Windows",
